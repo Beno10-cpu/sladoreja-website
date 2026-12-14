@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLADKA ISKRICA | Domače sladice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff9f5;color:#49352f}
+header{background:#fff;padding:20px;text-align:center;border-bottom:1px solid #f1dfd5}
+.logo{font-size:30px;font-weight:bold;color:#a85f65;letter-spacing:2px}
+header p{margin:8px 0 0;color:#866d65}
+nav{padding:15px;text-align:center;background:#f8e9e3}
+nav a{color:#70494a;text-decoration:none;margin:0 12px;font-weight:bold}
+.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#f8dfd8,#fff4ed)}
+.hero h1{font-size:42px;color:#99575d;margin:0 0 15px}
+.hero p{font-size:18px}
+.btn{display:inline-block;background:#a85f65;color:white;padding:13px 25px;border-radius:25px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+section{padding:45px 20px;max-width:1100px;margin:auto}
+h2{text-align:center;color:#99575d;font-size:30px}
+.intro{text-align:center;line-height:1.7;max-width:700px;margin:20px auto}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.card{background:white;border-radius:15px;padding:20px;text-align:center;box-shadow:0 4px 15px #0000000d}
+.card .emoji{font-size:65px;background:#fff0e9;border-radius:12px;padding:20px}
+.card h3{color:#99575d}
+.price{font-size:21px;font-weight:bold;margin:15px}
+.card button{margin-top:8px}
+.cart{background:#fff0e9;border-radius:15px;padding:20px;margin-top:25px}
+.cart p{line-height:1.6}
+input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #e4cfc5;border-radius:8px;font-size:16px}
+label{font-weight:bold}
+footer{text-align:center;background:#f8e9e3;padding:30px;line-height:1.8}
+@media(max-width:600px){.hero h1{font-size:32px}nav a{display:inline-block;margin:7px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SLADKA ISKRICA</div>
+<p>Sladki trenutki, ustvarjeni z ljubeznijo.</p>
+</header>
+
+<nav>
+<a href="#domov">Domov</a>
+<a href="#sladice">Sladice</a>
+<a href="#narocilo">Naročilo</a>
+</nav>
+
+<div class="hero" id="domov">
+<h1>Dobrodošli v svetu sladkih užitkov!</h1>
+<p>Domače sladice, pripravljene z ljubeznijo.</p>
+<a class="btn" href="#sladice">Oglej si ponudbo</a>
+</div>
+
+<section>
+<h2>O nas</h2>
+<p class="intro">Pri SLADKI ISKRICI verjamemo, da lahko majhna sladica ustvari velik nasmeh. Pripravljamo okusne sladke dobrote za posebne trenutke in vsakodnevna razvajanja.</p>
+</section>
+
+<section id="sladice">
+<h2>Naša ponudba</h2>
+<div class="products">
+
+<div class="card">
+<div class="emoji">🍫</div>
+<h3>Čokoladna torta</h3>
+<p>Sočna čokoladna sladica za prave ljubitelje čokolade.</p>
+<div class="price">35,00 €</div>
+<button class="btn" onclick="add('Čokoladna torta',35)">Dodaj v naročilo</button>
+</div>
+
+<div class="card">
+<div class="emoji">🍓</div>
+<h3>Jagodna sladica</h3>
+<p>Nežna in osvežilna sladica z jagodami.</p>
+<div class="price">4,50 €</div>
+<button class="btn" onclick="add('Jagodna sladica',4.5)">Dodaj v naročilo</button>
+</div>
+
+<div class="card">
+<div class="emoji">🧁</div>
+<h3>Domači mafini</h3>
+<p>Mehki in okusni mafini za vsak trenutek.</p>
+<div class="price">2,50 €</div>
+<button class="btn" onclick="add('Domači mafini',2.5)">Dodaj v naročilo</button>
+</div>
+
+<div class="card">
+<div class="emoji">🍪</div>
+<h3>Domači piškoti</h3>
+<p>Hrustljavi domači piškoti, pripravljeni z ljubeznijo.</p>
+<div class="price">8,00 €</div>
+<button class="btn" onclick="add('Domači piškoti',8)">Dodaj v naročilo</button>
+</div>
+
+</div>
+
+<div class="cart">
+<h2>🛒 Tvoje naročilo</h2>
+<div id="cart">Ko dodaš sladico, se bo prikazala tukaj.</div>
+<p><strong>Skupaj: <span id="total">0,00 €</span></strong></p>
+<button class="btn" onclick="clearCart()">Izprazni naročilo</button>
+</div>
+</section>
+
+<section id="narocilo">
+<h2>Oddaj povpraševanje</h2>
+<p class="intro">Izpolni podatke in pripravi sporočilo za naročilo.</p>
+<form onsubmit="sendOrder(event)">
+<label>Ime in priimek</label>
+<input id="name" required placeholder="Tvoje ime">
+
+<label>Telefonska številka</label>
+<input id="phone" required placeholder="Tvoja telefonska številka">
+
+<label>E-pošta</label>
+<input id="email" type="email" placeholder="Tvoj e-poštni naslov">
+
+<label>Želje ali dodatne informacije</label>
+<textarea id="message" rows="4" placeholder="Napiši svoje želje..."></textarea>
+
+<button class="btn" type="submit">Pripravi naročilo</button>
+</form>
+<p id="notice"></p>
+</section>
+
+<footer>
+<strong>SLADKA ISKRICA</strong><br>
+Sladki trenutki, ustvarjeni z ljubeznijo.<br>
+© 2026 SLADKA ISKRICA
+</footer>
+
+<script>
+let items=[];
+
+function add(name,price){
+items.push({name,price});
+render();
+}
+
+function render(){
+let cart=document.getElementById('cart');
+let total=0;
+if(items.length===0){
+cart.innerHTML='Ko dodaš sladico, se bo prikazala tukaj.';
+}else{
+cart.innerHTML=items.map((item,i)=>{
+total+=item.price;
+return '<p>'+item.name+' – '+item.price.toFixed(2).replace('.',',')+' € <button onclick="removeItem('+i+')">Odstrani</button></p>';
+}).join('');
+}
+document.getElementById('total').textContent=total.toFixed(2).replace('.',',')+' €';
+}
+
+function removeItem(i){
+items.splice(i,1);
+render();
+}
+
+function clearCart(){
+items=[];
+render();
+}
+
+function sendOrder(event){
+event.preventDefault();
+if(items.length===0){
+document.getElementById('notice').textContent='Najprej dodaj vsaj eno sladico v naročilo.';
+return;
+}
+let total=items.reduce((sum,item)=>sum+item.price,0);
+let text='NAROČILO – SLADKA ISKRICA\n';
+text+='Ime: '+document.getElementById('name').value+'\n';
+text+='Telefon: '+document.getElementById('phone').value+'\n';
+text+='E-pošta: '+document.getElementById('email').value+'\n\n';
+text+='Sladice:\n'+items.map(i=>i.name+' – '+i.price.toFixed(2)+' €').join('\n');
+text+='\n\nSkupaj: '+total.toFixed(2)+' €';
+text+='\nŽelje: '+document.getElementById('message').value;
+let url='https://wa.me/?text='+encodeURIComponent(text);
+window.open(url,'_blank');
+document.getElementById('notice').textContent='Odprlo se bo WhatsApp sporočilo, ki ga lahko pošlješ.';
+}
+</script>
+
+</body>
+</html>
